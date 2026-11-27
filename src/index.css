@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --color-brand: #22c577;
+  --color-brand-dark: #15814e;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --sidebar-width: 260px;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ─── Custom Components ──────────────────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-slate-100 p-6;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    @apply shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-mint-500 to-forest-600 text-white font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:from-mint-600 hover:to-forest-700 hover:shadow-glow-mint
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-mint-400 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-slate-700 font-semibold
+           px-6 py-3 rounded-xl border border-slate-200
+           transition-all duration-200
+           hover:bg-slate-50 hover:border-slate-300
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 font-medium px-4 py-2 rounded-xl
+           transition-all duration-200 hover:bg-slate-100
+           active:scale-95 focus:outline-none;
+  }
+
+  .input {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3
+           text-slate-800 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .select {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3
+           text-slate-800
+           focus:outline-none focus:ring-2 focus:ring-mint-400 focus:border-transparent
+           transition-all duration-200 cursor-pointer appearance-none;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium
+           transition-all duration-200 hover:bg-mint-50 hover:text-mint-700;
+  }
+
+  .nav-link.active {
+    @apply bg-mint-50 text-mint-700 font-semibold;
+  }
+
+  .demo-banner {
+    @apply bg-amber-50 border border-amber-200 text-amber-700 text-sm
+           px-4 py-2 rounded-xl flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply text-xl font-bold text-slate-800 mb-1;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-500 mb-6;
+  }
+
+  /* Chat bubbles */
+  .chat-bubble-user {
+    @apply bg-gradient-to-br from-mint-500 to-forest-600 text-white
+           rounded-2xl rounded-tr-sm px-4 py-3 max-w-xs md:max-w-md
+           shadow-sm text-sm leading-relaxed;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-white text-slate-800 border border-slate-100
+           rounded-2xl rounded-tl-sm px-4 py-3 max-w-xs md:max-w-md
+           shadow-card text-sm leading-relaxed;
+  }
+
+  /* Typing indicator */
+  .typing-dot {
+    @apply w-2 h-2 bg-slate-400 rounded-full animate-bounce;
+  }
+
+  /* Progress ring */
+  .progress-ring {
+    transform: rotate(-90deg);
+  }
+
+  /* Gauge */
+  .aqi-gauge-arc {
+    transition: stroke-dashoffset 1s ease-out;
+  }
+
+  /* Checklist items */
+  .checklist-item {
+    @apply flex items-start gap-3 p-4 rounded-xl border border-slate-100 bg-slate-50
+           cursor-pointer transition-all duration-200 hover:border-mint-200 hover:bg-mint-50;
+  }
+
+  .checklist-item.checked {
+    @apply border-mint-200 bg-mint-50;
+  }
+
+  /* Page animations */
+  .page-enter {
+    @apply animate-fade-in;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-mint-600 to-forest-700 bg-clip-text text-transparent;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    @apply rounded-2xl border border-white shadow-card;
+  }
+}
+
+/* ─── Markdown Prose Overrides ───────────────────────────────────────────────── */
+.prose {
+  @apply text-slate-700;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply text-slate-800 font-bold;
+}
+
+.prose strong {
+  @apply text-slate-800 font-semibold;
+}
+
+.prose ul, .prose ol {
+  @apply text-slate-700;
+}
+
+.prose code {
+  @apply bg-mint-50 text-mint-800 rounded px-1;
+}
+
+/* ─── AQI Color Classes ──────────────────────────────────────────────────────── */
+.aqi-good { color: #22c55e; }
+.aqi-moderate { color: #eab308; }
+.aqi-sensitive { color: #f97316; }
+.aqi-unhealthy { color: #ef4444; }
+.aqi-very-unhealthy { color: #7c3aed; }
+.aqi-hazardous { color: #7f1d1d; }
+
+/* ─── Achievement Badge Shimmer ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.badge-earned {
+  background: linear-gradient(90deg, #f0fdf8 25%, #dcfce9 50%, #f0fdf8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── Smooth sidebar transition ──────────────────────────────────────────────── */
+.sidebar {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease;
+}
+
+/* ─── Mobile bottom nav safe area ───────────────────────────────────────────── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
